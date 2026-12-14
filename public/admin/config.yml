@@ -1,0 +1,77 @@
+backend:
+  name: github
+  repo: pankajjjat/walknrun-web
+  branch: master
+  base_url: https://walknrun.vercel.app
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "cms: create {{collection}} {{slug}}"
+    update: "cms: update {{collection}} {{slug}}"
+    delete: "cms: delete {{collection}} {{slug}}"
+
+site_url: https://walknrun.vercel.app
+logo_url: https://walknrun.vercel.app/icon.svg
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: blog
+    label: Blog
+    files:
+      - name: posts
+        label: All posts
+        file: content/blog.json
+        fields:
+          - label: Posts
+            name: posts
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Slug, name: slug, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Date, name: date, widget: string }
+              - { label: Excerpt, name: excerpt, widget: text }
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                field:
+                  label: Paragraph
+                  name: paragraph
+                  widget: text
+
+  - name: settings
+    label: Settings
+    files:
+      - name: general
+        label: Contact & branches
+        file: content/settings.json
+        fields:
+          - label: Site
+            name: site
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Legal name, name: legalName, widget: string }
+              - { label: Tagline, name: tagline, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Website URL, name: url, widget: string }
+              - { label: Email, name: email, widget: string }
+              - label: Social links
+                name: socials
+                widget: object
+                fields:
+                  - { label: Instagram, name: instagram, widget: string }
+                  - { label: Facebook, name: facebook, widget: string }
+                  - { label: YouTube, name: youtube, widget: string }
+          - label: Branches
+            name: branches
+            widget: list
+            summary: "{{fields.city}}"
+            fields:
+              - { label: City, name: city, widget: string }
+              - { label: State, name: state, widget: string }
+              - { label: Address, name: address, widget: string }
+              - { label: PIN code, name: pin, widget: string }
+              - { label: Phone, name: phone, widget: string }
+              - { label: Phone link, name: phoneHref, widget: string }
+              - { label: Maps URL, name: maps, widget: string }

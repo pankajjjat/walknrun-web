@@ -11,27 +11,38 @@ npm run build   # production build
 npm start       # serve the build
 ```
 
-Deploy on Vercel by importing the `web` directory as the project root.
-
 ## Structure
 
 - `app/` – pages: home, about, treatments, services, blog, contact, locations
 - `components/` – header, footer, UI primitives, care detail template, contact form
-- `data/` – all content: site info and branches, treatments, services, team, blog posts
+- `content/` – CMS-managed content (site settings, branches, blog posts)
+- `data/` – structured content (treatments, services, team, page copy)
+- `lib/` – content loaders
 
-## Editing content
+## Analytics
 
-Everything editable lives in `data/`:
+Vercel Analytics and Speed Insights are wired into the root layout (`@vercel/analytics`, `@vercel/speed-insights`). They collect data only when deployed on Vercel; enable them for the project in the Vercel dashboard.
 
-| File | Contains |
+## CMS
+
+Content is managed with [Decap CMS](https://decapcms.org/) at `/admin`. It edits the JSON files in `content/` through GitHub, and every save is a commit that redeploys the site.
+
+Editable in the CMS:
+
+| Collection | File |
 | --- | --- |
-| `data/site.ts` | Contact details, branches, stats, values, timeline, process |
-| `data/treatments.ts` | Treatments and services |
-| `data/team.ts` | Team members |
-| `data/blog.ts` | Blog posts |
+| Blog posts | `content/blog.json` |
+| Site settings, contact details, branches | `content/settings.json` |
 
-## Notes
+One-time setup for login:
 
-- The site is fully static; the contact form opens the visitor's email app (`mailto:`) and needs no backend.
-- SEO basics are in place: per-page metadata, Open Graph, `MedicalClinic` JSON-LD, `sitemap.xml` and `robots.txt`.
-- Design tokens (colours, fonts) are defined in `app/globals.css` via Tailwind `@theme`.
+1. Create a GitHub OAuth app (GitHub → Settings → Developer settings → OAuth Apps) with callback URL
+   `https://walknrun.vercel.app/api/callback`.
+2. Add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` to the Vercel project's environment variables.
+3. Redeploy, then open `/admin` and sign in with GitHub.
+
+The OAuth proxy lives in `app/api/auth` and `app/api/callback`. In `public/admin/config.yml`, update `base_url`/`site_url` if the site moves to another domain.
+
+## Deploy
+
+The repo deploys on Vercel: import the repository as a project, or push to the connected branch.

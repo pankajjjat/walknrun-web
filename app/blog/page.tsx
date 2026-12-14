@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow, CTASection, PageHero } from "@/components/ui";
-import { posts } from "@/data/blog";
+import { posts } from "@/lib/posts";
 
 export const metadata = {
   title: "Blog",

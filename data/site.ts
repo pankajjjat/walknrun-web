@@ -2,61 +2,13 @@ import process1 from "@/assets/photos/process-1.jpg";
 import process2 from "@/assets/photos/process-2.jpg";
 import process3 from "@/assets/photos/process-3.jpg";
 import process4 from "@/assets/photos/process-4.jpg";
+import settings from "@/content/settings.json";
 
-export const site = {
-  name: "WalkNRun",
-  legalName: "Walk N Run India",
-  tagline: "Advance neuro rehabilitation & physiotherapy",
-  description:
-    "Multidisciplinary rehabilitation and physiotherapy centres in Gurugram, Noida and Bharatpur. Personalised, evidence-based care for neurological, orthopaedic and post-surgical recovery.",
-  url: "https://walknrunindia.com",
-  email: "info@walknrunindia.com",
-  socials: {
-    facebook: "https://www.facebook.com/DrManojGauriPhysio",
-    instagram: "https://www.instagram.com/walk_n_run_india",
-    youtube: "https://www.youtube.com/@manojsingh2884",
-  },
-};
+export const site = settings.site;
 
-export type Branch = {
-  city: string;
-  state: string;
-  address: string;
-  pin: string;
-  phone: string;
-  phoneHref: string;
-  maps: string;
-};
+export type Branch = (typeof settings.branches)[number];
 
-export const branches: Branch[] = [
-  {
-    city: "Gurugram",
-    state: "Haryana",
-    address: "262 P, Sector 52, opposite Artemis Hospital",
-    pin: "122003",
-    phone: "+91 92113 34887",
-    phoneHref: "tel:+919211334887",
-    maps: "https://maps.app.goo.gl/1qWWVuK8mHrQe6i47",
-  },
-  {
-    city: "Noida",
-    state: "Uttar Pradesh",
-    address: "PKB 79-80, Sector 122, Parthala Chowk, near MD City Hospital",
-    pin: "201316",
-    phone: "+91 74287 48979",
-    phoneHref: "tel:+917428748979",
-    maps: "https://maps.app.goo.gl/LuSGhG5JrXCutzor5",
-  },
-  {
-    city: "Bharatpur",
-    state: "Rajasthan",
-    address: "Near Arya Agencies, Circular Road",
-    pin: "321001",
-    phone: "+91 85598 26826",
-    phoneHref: "tel:+918559826826",
-    maps: "https://maps.app.goo.gl/kUJroCsHGbaGXKFJ7",
-  },
-];
+export const branches: Branch[] = settings.branches;
 
 export const stats = [
   { value: "21+", label: "Years of care", note: "Since 2004" },

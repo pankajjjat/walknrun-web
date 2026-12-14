@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/blog";
+import { posts } from "@/lib/posts";
 import { site } from "@/data/site";
 import { services, treatments } from "@/data/treatments";
 

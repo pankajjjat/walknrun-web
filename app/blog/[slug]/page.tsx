@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/ui";
-import { posts } from "@/data/blog";
+import { posts } from "@/lib/posts";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
