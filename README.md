@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WalkNRun website
 
-## Getting Started
+A recreation of [walknrunindia.com](https://walknrunindia.com) built on the standard Vercel template: Next.js (App Router), TypeScript and Tailwind CSS, with a clean, typographic design system.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # serve the build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deploy on Vercel by importing the `web` directory as the project root.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/` – pages: home, about, treatments, services, blog, contact, locations
+- `components/` – header, footer, UI primitives, care detail template, contact form
+- `data/` – all content: site info and branches, treatments, services, team, blog posts
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+Everything editable lives in `data/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | Contains |
+| --- | --- |
+| `data/site.ts` | Contact details, branches, stats, values, timeline, process |
+| `data/treatments.ts` | Treatments and services |
+| `data/team.ts` | Team members |
+| `data/blog.ts` | Blog posts |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The site is fully static; the contact form opens the visitor's email app (`mailto:`) and needs no backend.
+- SEO basics are in place: per-page metadata, Open Graph, `MedicalClinic` JSON-LD, `sitemap.xml` and `robots.txt`.
+- Design tokens (colours, fonts) are defined in `app/globals.css` via Tailwind `@theme`.

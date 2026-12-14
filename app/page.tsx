@@ -1,69 +1,219 @@
 import Image from "next/image";
+import Link from "next/link";
+import heroTeam from "@/assets/photos/hero-team.jpg";
+import teamWide from "@/assets/photos/team-wide.jpg";
+import { PhotoMarquee, TextMarquee } from "@/components/marquee";
+import { Arrow, ArrowLink, BranchGrid, Button, CardGrid, CardLink, CTASection, FeatureCard, SectionHeader, SectionLabel } from "@/components/ui";
+import { treatmentGroups, services } from "@/data/treatments";
+import { process, stats, whyUs } from "@/data/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="hero-grid absolute inset-0" aria-hidden />
+        <div className="hero-glow absolute inset-0" aria-hidden />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 pb-14 md:pt-32">
+          <SectionLabel>Advance neuro rehabilitation · Gurugram · Noida · Bharatpur</SectionLabel>
+          <h1 className="mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[0.98] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
+            Where recovery meets innovation.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+            We go beyond treating injuries. Personalized rehabilitation programmes combine
+            cutting-edge technology, expert care and evidence-based therapy to help you move,
+            work and live independently again.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button href="/contact">Book an appointment</Button>
+            <Button href="/treatments" variant="secondary">
+              Explore treatments
+            </Button>
+          </div>
+          <div className="mt-14 overflow-hidden rounded-xl border border-line">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={heroTeam}
+              alt="The WalkNRun rehabilitation team at our centre"
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              placeholder="blur"
+              priority
+              className="w-full"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+        <div className="relative mx-auto w-full max-w-6xl px-6">
+          <dl className="grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-background py-8 pr-6">
+                <dd className="text-3xl font-semibold tracking-tight">{s.value}</dd>
+                <dt className="mt-1 text-sm font-medium">{s.label}</dt>
+                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">{s.note}</p>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <TextMarquee
+        items={[
+          "Neuro rehabilitation",
+          "Orthopaedic physiotherapy",
+          "Occupational therapy",
+          "Gait training",
+          "Paediatric rehabilitation",
+          "Geriatric care",
+          "Since 2004",
+        ]}
+      />
+
+      {/* Conditions */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeader
+            label="Conditions we treat"
+            title="Care for what limits your movement."
+            action={{ href: "/treatments", label: "All treatments" }}
+          />
+          <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
+            {treatmentGroups.map((group) => (
+              <div key={group.label}>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{group.label}</p>
+                <ul className="mt-4 divide-y divide-line border-y border-line">
+                  {group.items.map((t) => (
+                    <li key={t.slug}>
+                      <Link
+                        href={`/treatments/${t.slug}`}
+                        className="group flex items-center justify-between py-3.5 text-sm transition-colors hover:text-accent"
+                      >
+                        {t.title}
+                        <Arrow className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About strip */}
+      <section className="border-b border-line">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:py-28">
+          <div>
+            <SectionLabel>About WalkNRun</SectionLabel>
+            <div className="mt-8 overflow-hidden rounded-xl border border-line">
+              <Image
+                src={teamWide}
+                alt="The WalkNRun clinical team"
+                sizes="(max-width: 768px) 100vw, 420px"
+                placeholder="blur"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="flex items-baseline justify-between gap-4 p-5">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-widest text-muted">Since</p>
+                  <p className="mt-1 text-3xl font-semibold tracking-tighter">2004</p>
+                </div>
+                <p className="max-w-[170px] text-xs leading-relaxed text-muted">
+                  Three centres. One multidisciplinary team.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-balance text-4xl font-semibold tracking-tighter md:text-5xl">
+              Empowering recovery, restoring lives.
+            </h2>
+            <p className="mt-6 max-w-xl leading-relaxed text-muted">
+              Walk N Run India is a multidisciplinary rehabilitation and physiotherapy centre
+              delivering personalized, evidence-based care for people of all ages. Whether you
+              are recovering from a neurological condition, an orthopaedic injury or surgery,
+              our team builds the plan around your condition, lifestyle and goals.
+            </p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted">
+              Our super-specialty centres in Gurugram, Noida and Bharatpur bring world-class
+              physiotherapy and rehabilitation closer to home, with in-patient facilities and
+              advanced technology-assisted recovery.
+            </p>
+            <ArrowLink href="/about">Our story</ArrowLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeader
+            label="Programmes"
+            title="Rehabilitation, built around you."
+            action={{ href: "/services", label: "All services" }}
+          />
+          <CardGrid className="mt-14">
+            {services.map((s) => (
+              <CardLink key={s.slug} href={`/services/${s.slug}`} title={s.title} body={s.summary} />
+            ))}
+          </CardGrid>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+          <div className="max-w-xl">
+            <SectionLabel>The process</SectionLabel>
+            <h2 className="mt-4 text-balance text-4xl font-semibold tracking-tighter md:text-5xl">
+              Your journey to a better life starts here.
+            </h2>
+          </div>
+          <ol className="mt-14 grid gap-px border-t border-line md:grid-cols-4">
+            {process.map((step, i) => (
+              <li key={step.title} className="border-b border-line py-8 pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+                <div className="mb-6 overflow-hidden rounded-lg border border-line">
+                  <Image
+                    src={step.photo}
+                    alt=""
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    placeholder="blur"
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                <h3 className="mt-4 font-medium tracking-tight">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeader label="Why choose us" title="We help you achieve better health." />
+          <CardGrid columns={2} className="mt-14">
+            {whyUs.map((item) => (
+              <FeatureCard key={item.title} title={item.title} body={item.body} />
+            ))}
+          </CardGrid>
+        </div>
+      </section>
+
+      <PhotoMarquee />
+
+      {/* Branches */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeader
+            label="Locations"
+            title="Three centres across India."
+            action={{ href: "/locations", label: "All locations" }}
+          />
+          <BranchGrid className="mt-14" />
+        </div>
+      </section>
+
+      <CTASection />
+    </>
   );
 }
