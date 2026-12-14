@@ -4,8 +4,8 @@ import { branches, type Branch } from "@/data/site";
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted">
-      <span className="dot" aria-hidden />
+    <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+      <span className="h-px w-6 bg-accent" aria-hidden />
       {children}
     </p>
   );
@@ -14,18 +14,19 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "inverse";
+  variant?: "primary" | "secondary" | "inverse" | "ghost";
   external?: boolean;
   className?: string;
 };
 
 export function Button({ href, children, variant = "primary", external, className = "" }: ButtonProps) {
   const styles = {
-    primary: "bg-ink text-white hover:bg-ink/80",
-    secondary: "border border-line bg-background text-ink hover:border-ink/40",
-    inverse: "bg-white text-ink hover:bg-white/85",
+    primary: "bg-accent text-white hover:bg-accent/90 shadow-[0_12px_28px_-14px_rgba(239,60,40,0.6)]",
+    secondary: "border border-navy/15 bg-white text-navy hover:border-navy/35",
+    inverse: "bg-white text-navy hover:bg-white/90",
+    ghost: "border border-white/25 bg-transparent text-white hover:border-white/50",
   };
-  const cls = `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium transition-colors ${styles[variant]} ${className}`;
+  const cls = `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold transition-all ${styles[variant]} ${className}`;
   if (external) {
     return (
       <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
@@ -52,7 +53,7 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-ink transition-colors"
+      className="group inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-navy transition-colors hover:text-accent"
     >
       {children}
       <Arrow className="transition-transform group-hover:translate-x-0.5" />
@@ -73,7 +74,9 @@ export function SectionHeader({
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="max-w-xl">
         <SectionLabel>{label}</SectionLabel>
-        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tighter sm:text-4xl md:text-5xl">{title}</h2>
+        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-navy sm:text-4xl md:text-5xl">
+          {title}
+        </h2>
       </div>
       {action ? <ArrowLink href={action.href}>{action.label}</ArrowLink> : null}
     </div>
@@ -91,9 +94,7 @@ export function CardGrid({
 }) {
   return (
     <div
-      className={`grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 ${
-        columns === 3 ? "lg:grid-cols-3" : ""
-      } ${className}`}
+      className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""} ${className}`}
     >
       {children}
     </div>
@@ -104,11 +105,13 @@ export function CardLink({ href, title, body }: { href: string; title: string; b
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-3 bg-background p-6 transition-[background-color,box-shadow] hover:bg-soft hover:shadow-tint"
+      className="group flex flex-col gap-3 rounded-2xl border border-line bg-background p-6 transition-all hover:-translate-y-0.5 hover:border-navy/15 hover:shadow-tint"
     >
-      <div className="flex items-center justify-between gap-4">
-        <h3 className="font-medium tracking-tight">{title}</h3>
-        <Arrow className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="font-display text-lg font-semibold tracking-tight text-navy">{title}</h3>
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-soft text-navy transition-colors group-hover:bg-accent group-hover:text-white">
+          <Arrow />
+        </span>
       </div>
       <p className="text-sm leading-relaxed text-muted">{body}</p>
     </Link>
@@ -117,9 +120,11 @@ export function CardLink({ href, title, body }: { href: string; title: string; b
 
 export function FeatureCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="bg-background p-8">
-      <span className="dot" aria-hidden />
-      <h3 className="mt-4 font-medium tracking-tight">{title}</h3>
+    <div className="rounded-2xl border border-line bg-background p-8 transition-shadow hover:shadow-soft">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
+        <span className="dot" aria-hidden />
+      </span>
+      <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-navy">{title}</h3>
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{body}</p>
     </div>
   );
@@ -145,11 +150,10 @@ export function PageHero({
   description?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line">
-      <div className="hero-grid absolute inset-0" aria-hidden />
-      <div className="relative mx-auto w-full max-w-6xl px-6 pt-16 pb-12 md:pt-28 md:pb-20">
+    <section className="hero-soft border-b border-line">
+      <div className="relative mx-auto w-full max-w-6xl px-6 pt-16 pb-12 md:pt-24 md:pb-20">
         <SectionLabel>{eyebrow}</SectionLabel>
-        <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl md:text-6xl">
+        <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-navy sm:text-5xl md:text-6xl">
           {title}
         </h1>
         {description ? (
@@ -168,28 +172,29 @@ export function CTASection({
   description?: string;
 }) {
   return (
-    <section className="bg-navy text-white">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-20 md:flex-row md:items-end md:justify-between md:py-24">
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+        aria-hidden
+      />
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-20 md:flex-row md:items-end md:justify-between md:py-24">
         <div>
-          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60">
-            <span className="dot" aria-hidden />
+          <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-white/60">
+            <span className="h-px w-6 bg-accent" aria-hidden />
             Get in touch
           </p>
-          <h2 className="mt-5 max-w-xl text-balance text-4xl font-semibold tracking-tighter md:text-5xl">
+          <h2 className="mt-5 max-w-xl text-balance text-4xl font-semibold tracking-tight md:text-5xl">
             {title}
           </h2>
           <p className="mt-4 max-w-lg text-white/60">{description}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button href="/contact" variant="inverse">
-            Book an assessment
-          </Button>
-          <Button
-            href="https://wa.me/919211334887"
-            external
-            variant="secondary"
-            className="border-white/20 bg-transparent text-white hover:border-white/50"
-          >
+          <Button href="/contact">Book an assessment</Button>
+          <Button href="https://wa.me/919211334887" external variant="ghost">
             WhatsApp us
           </Button>
         </div>
@@ -200,9 +205,9 @@ export function CTASection({
 
 export function BranchCard({ branch }: { branch: Branch }) {
   return (
-    <div className="flex flex-col rounded-xl border border-line bg-background p-6 transition-[border-color,box-shadow] hover:border-ink/25 hover:shadow-tint">
+    <div className="flex flex-col rounded-2xl border border-line bg-background p-6 transition-all hover:-translate-y-0.5 hover:shadow-tint">
       <div className="flex items-baseline justify-between">
-        <h3 className="text-lg font-semibold tracking-tight">{branch.city}</h3>
+        <h3 className="font-display text-lg font-semibold tracking-tight text-navy">{branch.city}</h3>
         <span className="font-mono text-xs uppercase tracking-widest text-muted">{branch.state}</span>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -211,14 +216,14 @@ export function BranchCard({ branch }: { branch: Branch }) {
         PIN {branch.pin}
       </p>
       <div className="mt-auto flex items-center justify-between pt-6">
-        <a href={branch.phoneHref} className="text-sm font-medium hover:text-accent">
+        <a href={branch.phoneHref} className="whitespace-nowrap text-sm font-semibold text-navy hover:text-accent">
           {branch.phone}
         </a>
         <a
           href={branch.maps}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
+          className="group inline-flex items-center gap-1.5 text-sm text-muted hover:text-navy"
         >
           Maps <Arrow className="transition-transform group-hover:translate-x-0.5" />
         </a>

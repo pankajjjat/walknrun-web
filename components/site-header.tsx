@@ -11,7 +11,6 @@ const nav = [
   { href: "/services", label: "Services" },
   { href: "/programmes", label: "Programmes" },
   { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -45,7 +44,7 @@ export function SiteHeader() {
         <div className="hidden md:block">
           <Link
             href="/contact"
-            className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/80"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-14px_rgba(239,60,40,0.7)] transition-colors hover:bg-accent/90"
           >
             Book now
           </Link>
@@ -97,7 +96,7 @@ export function SiteHeader() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-white"
+                className="flex h-11 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white"
               >
                 Book now
               </Link>

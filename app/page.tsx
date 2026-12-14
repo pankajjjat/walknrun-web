@@ -12,12 +12,11 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="hero-grid absolute inset-0" aria-hidden />
-        <div className="hero-glow absolute inset-0" aria-hidden />
+        <div className="hero-soft absolute inset-0" aria-hidden />
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-16 pb-12 md:pt-32">
           <SectionLabel>Advance neuro rehabilitation · Gurugram · Noida · Bharatpur</SectionLabel>
-          <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[0.98] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
-            Where recovery meets innovation.
+          <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.02] tracking-tight text-navy sm:text-6xl md:text-7xl lg:text-8xl">
+            Where recovery meets <span className="text-accent">innovation</span>.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
             We go beyond treating injuries. Personalized rehabilitation programmes combine
@@ -42,11 +41,11 @@ export default function Home() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-6xl px-6">
-          <dl className="grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-6 rounded-2xl border border-line bg-white p-6 shadow-soft md:grid-cols-4 md:p-8">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="flex flex-col items-center justify-center bg-background px-4 py-10 text-center"
+                className="flex flex-col items-center justify-center text-center"
               >
                 <dt className="order-2 mt-2 text-sm font-medium">{s.label}</dt>
                 <dd className="order-1">
@@ -72,7 +71,7 @@ export default function Home() {
       />
 
       {/* Conditions */}
-      <section className="border-b border-line">
+      <section className="">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <SectionHeader
             label="Conditions we treat"
@@ -103,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* About strip */}
-      <section className="border-b border-line">
+      <section className="bg-soft">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:py-28">
           <div>
             <SectionLabel>About WalkNRun</SectionLabel>
@@ -147,7 +146,7 @@ export default function Home() {
       </section>
 
       {/* Journey */}
-      <section className="border-b border-line">
+      <section className="">
         <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-28">
           <SectionHeader
             label="Our journey"
@@ -163,7 +162,7 @@ export default function Home() {
               {journey.map((j) => (
                 <li key={j.year} className="relative pl-7 md:pl-0 md:pt-9">
                   <span
-                    className="absolute left-0 top-0.5 h-3 w-3 rounded-full border-2 border-background bg-ink ring-1 ring-line md:top-[-1px]"
+                    className="absolute left-0 top-0.5 h-3 w-3 rounded-full border-2 border-background bg-accent ring-1 ring-line md:top-[-1px]"
                     aria-hidden
                   />
                   <p className="font-mono text-xs text-muted">{j.year}</p>
@@ -177,7 +176,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section className="border-b border-line">
+      <section className="bg-soft">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <SectionHeader
             label="Programmes"
@@ -193,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section className="border-b border-line">
+      <section className="">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <div className="max-w-xl">
             <SectionLabel>The process</SectionLabel>
@@ -223,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* Why us */}
-      <section className="border-b border-line">
+      <section className="bg-soft">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <SectionHeader label="Why choose us" title="We help you achieve better health." />
           <CardGrid columns={2} className="mt-14">
@@ -237,7 +236,7 @@ export default function Home() {
       <PhotoMarquee />
 
       {/* Branches */}
-      <section className="border-b border-line">
+      <section className="">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <SectionHeader
             label="Locations"

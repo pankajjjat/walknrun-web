@@ -2,7 +2,7 @@ import process1 from "@/assets/photos/process-1.jpg";
 import process2 from "@/assets/photos/process-2.jpg";
 import process3 from "@/assets/photos/process-3.jpg";
 import process4 from "@/assets/photos/process-4.jpg";
-import settings from "@/content/settings.json";
+import settings from "./settings.json";
 
 export const site = settings.site;
 

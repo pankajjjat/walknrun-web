@@ -58,7 +58,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="hero-grid absolute inset-0" aria-hidden />
+        <div className="hero-soft absolute inset-0" aria-hidden />
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-12 pb-12 md:pt-20">
           <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-widest text-muted">
             <Link href="/" className="transition-colors hover:text-ink">

@@ -2,27 +2,37 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #0b1220;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: #0a0a0a;
-  --color-muted: #5b6270;
-  --color-soft: #f6f7f9;
-  --color-line: #e5e8ee;
+  --color-ink: #0b1220;
+  --color-muted: #55607a;
+  --color-soft: #f4f5f9;
+  --color-line: #e6e9f1;
   --color-accent: #ef3c28;
+  --color-blue: #1a6fe1;
   --color-navy: #011e45;
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-sora);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -46,24 +56,12 @@ figcaption {
   hanging-punctuation: first last;
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
-}
-
-/* Eased radial gradient: dense core, long soft falloff */
-.hero-glow {
-  background: radial-gradient(
-    55% 55% at 50% 0%,
-    rgba(239, 60, 40, 0.09) 0%,
-    rgba(239, 60, 40, 0.05) 28%,
-    rgba(239, 60, 40, 0.02) 48%,
-    rgba(239, 60, 40, 0.006) 62%,
-    transparent 74%
-  );
+/* Warm clinical backdrop used by page heroes */
+.hero-soft {
+  background:
+    radial-gradient(60% 90% at 12% 0%, rgba(26, 111, 225, 0.07), transparent 60%),
+    radial-gradient(50% 80% at 92% 8%, rgba(239, 60, 40, 0.06), transparent 60%),
+    linear-gradient(180deg, #f7f8fb 0%, #ffffff 100%);
 }
 
 .dot {
@@ -79,11 +77,15 @@ figcaption {
   mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 
-/* Shadow tinted with the brand navy instead of neutral black */
+/* Soft, navy-tinted elevation, like the original theme's diffuse shadows */
 .shadow-tint {
   box-shadow:
-    0 1px 2px rgba(1, 30, 69, 0.05),
-    0 18px 44px -24px rgba(1, 30, 69, 0.35);
+    0 1px 2px rgba(1, 30, 69, 0.04),
+    0 24px 60px -32px rgba(1, 30, 69, 0.28);
+}
+
+.shadow-soft {
+  box-shadow: 0 20px 50px -30px rgba(1, 30, 69, 0.25);
 }
 
 /* Touch devices can't hover: never hide content behind a hover effect */

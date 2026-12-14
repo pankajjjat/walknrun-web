@@ -13,7 +13,7 @@ export function MobileActions() {
         </a>
         <Link
           href="/contact"
-          className="flex h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-white"
+          className="flex h-11 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white"
         >
           Book now
         </Link>

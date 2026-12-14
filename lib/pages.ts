@@ -1,4 +1,4 @@
-import pagesJson from "@/content/pages.json";
+import pagesJson from "@/data/pages.json";
 
 export type ContentImage = { src: string; alt: string; width: number; height: number };
 

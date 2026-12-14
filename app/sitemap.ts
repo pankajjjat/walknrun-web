@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/lib/posts";
 import { contentPages } from "@/lib/pages";
 import { site } from "@/data/site";
 import { services, treatments } from "@/data/treatments";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const pages = ["", "/about", "/treatments", "/services", "/blog", "/contact", "/locations"];
+  const pages = ["", "/about", "/treatments", "/services", "/contact", "/locations"];
   return [
     ...pages.map((p) => ({
       url: `${base}${p}`,
@@ -22,11 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/services/${s.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    })),
-    ...posts.map((p) => ({
-      url: `${base}/blog/${p.slug}`,
-      changeFrequency: "yearly" as const,
-      priority: 0.5,
     })),
     ...contentPages.map((p) => ({
       url: `${base}/${p.slug}`,
