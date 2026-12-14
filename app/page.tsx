@@ -5,7 +5,7 @@ import teamWide from "@/assets/photos/team-wide.jpg";
 import { PhotoMarquee, TextMarquee } from "@/components/marquee";
 import { Arrow, ArrowLink, BranchGrid, Button, CardGrid, CardLink, CTASection, FeatureCard, SectionHeader, SectionLabel } from "@/components/ui";
 import { treatmentGroups, services } from "@/data/treatments";
-import { process, stats, whyUs } from "@/data/site";
+import { journey, process, stats, whyUs } from "@/data/site";
 
 export default function Home() {
   return (
@@ -142,6 +142,36 @@ export default function Home() {
               advanced technology-assisted recovery.
             </p>
             <ArrowLink href="/about">Our story</ArrowLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Journey */}
+      <section className="border-b border-line">
+        <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-28">
+          <SectionHeader
+            label="Our journey"
+            title="Two decades of recovery."
+            action={{ href: "/about", label: "Full timeline" }}
+          />
+          <div className="relative mt-14">
+            <div
+              className="absolute bottom-0 left-[5px] top-1 w-px bg-line md:inset-x-0 md:bottom-auto md:right-1/4 md:top-[5px] md:h-px md:w-auto"
+              aria-hidden
+            />
+            <ol className="grid gap-10 md:grid-cols-4 md:gap-8">
+              {journey.map((j) => (
+                <li key={j.year} className="relative pl-7 md:pl-0 md:pt-9">
+                  <span
+                    className="absolute left-0 top-0.5 h-3 w-3 rounded-full border-2 border-background bg-ink ring-1 ring-line md:top-[-1px]"
+                    aria-hidden
+                  />
+                  <p className="font-mono text-xs text-muted">{j.year}</p>
+                  <h3 className="mt-1.5 font-medium tracking-tight">{j.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{j.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

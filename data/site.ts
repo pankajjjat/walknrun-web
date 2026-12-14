@@ -10,6 +10,29 @@ export type Branch = (typeof settings.branches)[number];
 
 export const branches: Branch[] = settings.branches;
 
+export const journey = [
+  {
+    year: "2004",
+    title: "The first clinic",
+    body: "Gauri Physiotherapy opens in a residential space in Rajasthan.",
+  },
+  {
+    year: "2008",
+    title: "Rajasthan's first",
+    body: "A second branch in Bharatpur brings the state's first Class 4 laser and Zimmer therapy.",
+  },
+  {
+    year: "2023",
+    title: "60+ in-patient beds",
+    body: "The largest neuro rehabilitation centre of North India opens in Noida.",
+  },
+  {
+    year: "2025",
+    title: "Gurugram",
+    body: "India's most advanced neuro rehabilitation centre opens in Sector 52.",
+  },
+];
+
 export const stats = [
   { value: "21+", label: "Years of care", note: "Since 2004" },
   { value: "10,000+", label: "Lives transformed", note: "Recovery journeys" },
