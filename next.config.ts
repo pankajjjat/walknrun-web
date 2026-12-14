@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  async rewrites() {
-    return [{ source: "/admin", destination: "/admin/index.html" }];
+  async redirects() {
+    return [{ source: "/admin", destination: "/admin/index.html", permanent: false }];
   },
   turbopack: {
     rules: {
