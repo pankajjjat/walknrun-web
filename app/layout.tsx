@@ -19,7 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Set NEXT_PUBLIC_SITE_URL to the custom domain once it points at this site.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://walknrun.vercel.app"),
   title: {
     default: "WalkNRun – Advance Neuro Rehabilitation & Physiotherapy",
     template: "%s – WalkNRun",
