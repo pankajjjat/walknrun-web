@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/posts";
+import { contentPages } from "@/lib/pages";
 import { site } from "@/data/site";
 import { services, treatments } from "@/data/treatments";
 
@@ -26,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/blog/${p.slug}`,
       changeFrequency: "yearly" as const,
       priority: 0.5,
+    })),
+    ...contentPages.map((p) => ({
+      url: `${base}/${p.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

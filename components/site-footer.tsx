@@ -5,10 +5,19 @@ import { Logo } from "@/components/logo";
 const explore = [
   { href: "/treatments", label: "Treatments" },
   { href: "/services", label: "Services" },
+  { href: "/programmes", label: "Programmes" },
   { href: "/about", label: "About us" },
   { href: "/blog", label: "Blog" },
   { href: "/locations", label: "Locations" },
   { href: "/contact", label: "Contact" },
+];
+
+const care = [
+  { href: "/neuro-rehabilitation", label: "Neuro rehabilitation" },
+  { href: "/physiotherapy-clinics", label: "Orthopaedic physiotherapy" },
+  { href: "/wellness-programme", label: "Wellness programme" },
+  { href: "/our-technologies", label: "Rehabilitation technology" },
+  { href: "/rehab-tourism", label: "Rehab tourism" },
 ];
 
 const socialLabels: Record<string, string> = {
@@ -59,11 +68,13 @@ export function SiteFooter() {
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Care</p>
           <ul className="mt-4 space-y-2.5 text-sm text-ink/80">
-            <li>Neuro rehabilitation</li>
-            <li>Orthopaedic physiotherapy</li>
-            <li>Post-surgical recovery</li>
-            <li>Paediatric rehabilitation</li>
-            <li>Geriatric care</li>
+            {care.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="transition-colors hover:text-ink">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

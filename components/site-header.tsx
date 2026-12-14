@@ -9,6 +9,7 @@ import { branches } from "@/data/site";
 const nav = [
   { href: "/treatments", label: "Treatments" },
   { href: "/services", label: "Services" },
+  { href: "/programmes", label: "Programmes" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
