@@ -44,10 +44,15 @@ export default function Home() {
         <div className="relative mx-auto w-full max-w-6xl px-6">
           <dl className="grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="bg-background py-8 pr-6">
-                <dd className="text-3xl font-semibold tracking-tight">{s.value}</dd>
-                <dt className="mt-1 text-sm font-medium">{s.label}</dt>
-                <p className="mt-0.5 font-mono text-xs uppercase tracking-wider text-muted">{s.note}</p>
+              <div
+                key={s.label}
+                className="flex flex-col items-center justify-center bg-background px-4 py-10 text-center"
+              >
+                <dt className="order-2 mt-2 text-sm font-medium">{s.label}</dt>
+                <dd className="order-1">
+                  <span className="block text-4xl font-semibold tracking-tight">{s.value}</span>
+                  <span className="mt-1.5 block text-xs text-muted">{s.note}</span>
+                </dd>
               </div>
             ))}
           </dl>
