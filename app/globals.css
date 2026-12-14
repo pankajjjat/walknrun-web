@@ -9,9 +9,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: #0a0a0a;
-  --color-muted: #6b6b6b;
-  --color-soft: #fafafa;
-  --color-line: #e8e8e8;
+  --color-muted: #5b6270;
+  --color-soft: #f6f7f9;
+  --color-line: #e5e8ee;
   --color-accent: #ef3c28;
   --color-navy: #011e45;
   --font-sans: var(--font-geist-sans);
@@ -30,16 +30,40 @@ body {
   color: #fff;
 }
 
+/* Slashed zeroes in code and mono labels */
+code,
+kbd,
+samp,
+pre,
+.font-mono {
+  font-variant-numeric: slashed-zero;
+}
+
+/* Hang opening and closing quote marks (Safari) */
+p,
+blockquote,
+figcaption {
+  hanging-punctuation: first last;
+}
+
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(10, 10, 10, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
 }
 
+/* Eased radial gradient: dense core, long soft falloff */
 .hero-glow {
-  background: radial-gradient(55% 55% at 50% 0%, rgba(239, 60, 40, 0.07) 0%, transparent 70%);
+  background: radial-gradient(
+    55% 55% at 50% 0%,
+    rgba(239, 60, 40, 0.09) 0%,
+    rgba(239, 60, 40, 0.05) 28%,
+    rgba(239, 60, 40, 0.02) 48%,
+    rgba(239, 60, 40, 0.006) 62%,
+    transparent 74%
+  );
 }
 
 .dot {
@@ -48,6 +72,25 @@ body {
   border-radius: 9999px;
   background: var(--color-accent);
   display: inline-block;
+}
+
+/* Marquees fade at the edges as one group */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+/* Shadow tinted with the brand navy instead of neutral black */
+.shadow-tint {
+  box-shadow:
+    0 1px 2px rgba(1, 30, 69, 0.05),
+    0 18px 44px -24px rgba(1, 30, 69, 0.35);
+}
+
+/* Touch devices can't hover: never hide content behind a hover effect */
+@media (hover: none) {
+  .touch-unfilter {
+    filter: none !important;
+  }
 }
 
 @keyframes marquee {
@@ -61,10 +104,12 @@ body {
 
 .animate-marquee {
   animation: marquee 40s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-slow {
   animation: marquee 70s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

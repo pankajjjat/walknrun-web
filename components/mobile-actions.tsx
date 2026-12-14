@@ -15,7 +15,7 @@ export function MobileActions() {
           href="/contact"
           className="flex h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-white"
         >
-          Book appointment
+          Book now
         </Link>
       </div>
     </div>

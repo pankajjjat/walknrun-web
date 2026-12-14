@@ -118,20 +118,20 @@ export default function AboutPage() {
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
-              <div key={m.name} className="group overflow-hidden rounded-xl border border-line">
+              <div key={m.name} className="group overflow-hidden rounded-xl border border-line transition-shadow hover:shadow-tint">
                 <div className="overflow-hidden">
                   <Image
                     src={m.photo}
                     alt={m.name}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     placeholder="blur"
-                    className="aspect-[4/5] w-full object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+                    className="touch-unfilter aspect-[4/5] w-full object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
                   />
                 </div>
                 <div className="p-6">
                   <h3 className="font-medium tracking-tight">{m.name}</h3>
                   <p className="mt-1 text-sm text-muted">{m.role}</p>
-                  <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted">
+                  <p className="mt-3 font-mono text-xs uppercase tracking-widest text-muted">
                     {m.credentials}
                   </p>
                 </div>

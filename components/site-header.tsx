@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowLink } from "@/components/ui";
 import { Logo } from "@/components/logo";
+import { branches } from "@/data/site";
 
 const nav = [
   { href: "/treatments", label: "Treatments" },
@@ -44,9 +44,9 @@ export function SiteHeader() {
         <div className="hidden md:block">
           <Link
             href="/contact"
-            className="inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/80"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/80"
           >
-            Book appointment
+            Book now
           </Link>
         </div>
 
@@ -69,20 +69,37 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-background md:hidden">
-          <nav className="mx-auto flex w-full max-w-6xl flex-col px-6 py-4" aria-label="Mobile">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line/70 py-3.5 text-base last:border-0"
+        <div
+          id="mobile-nav"
+          className="h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-background md:hidden"
+        >
+          <nav className="mx-auto flex h-full w-full max-w-6xl flex-col px-6 py-4" aria-label="Mobile">
+            <div className="flex-1">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-line/70 py-4 text-lg last:border-0"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-2 pb-5">
+              <a
+                href={branches[0].phoneHref}
+                className="flex h-11 items-center justify-center rounded-full border border-line text-sm font-medium"
               >
-                {item.label}
+                Call us
+              </a>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-white"
+              >
+                Book now
               </Link>
-            ))}
-            <div className="pt-4">
-              <ArrowLink href="/contact">Book an appointment</ArrowLink>
             </div>
           </nav>
         </div>

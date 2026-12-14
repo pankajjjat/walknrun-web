@@ -25,7 +25,7 @@ export default function Home() {
             work and live independently again.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="/contact">Book an appointment</Button>
+            <Button href="/contact">Book an assessment</Button>
             <Button href="/treatments" variant="secondary">
               Explore treatments
             </Button>
@@ -47,7 +47,7 @@ export default function Home() {
               <div key={s.label} className="bg-background py-8 pr-6">
                 <dd className="text-3xl font-semibold tracking-tight">{s.value}</dd>
                 <dt className="mt-1 text-sm font-medium">{s.label}</dt>
-                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">{s.note}</p>
+                <p className="mt-0.5 font-mono text-xs uppercase tracking-wider text-muted">{s.note}</p>
               </div>
             ))}
           </dl>

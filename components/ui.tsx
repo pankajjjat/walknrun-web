@@ -4,7 +4,7 @@ import { branches, type Branch } from "@/data/site";
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+    <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted">
       <span className="dot" aria-hidden />
       {children}
     </p>
@@ -25,7 +25,7 @@ export function Button({ href, children, variant = "primary", external, classNam
     secondary: "border border-line bg-background text-ink hover:border-ink/40",
     inverse: "bg-white text-ink hover:bg-white/85",
   };
-  const cls = `inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-colors ${styles[variant]} ${className}`;
+  const cls = `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium transition-colors ${styles[variant]} ${className}`;
   if (external) {
     return (
       <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
@@ -52,7 +52,7 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors"
+      className="group inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-ink transition-colors"
     >
       {children}
       <Arrow className="transition-transform group-hover:translate-x-0.5" />
@@ -102,7 +102,10 @@ export function CardGrid({
 
 export function CardLink({ href, title, body }: { href: string; title: string; body: string }) {
   return (
-    <Link href={href} className="group flex flex-col gap-3 bg-background p-6 transition-colors hover:bg-soft">
+    <Link
+      href={href}
+      className="group flex flex-col gap-3 bg-background p-6 transition-[background-color,box-shadow] hover:bg-soft hover:shadow-tint"
+    >
       <div className="flex items-center justify-between gap-4">
         <h3 className="font-medium tracking-tight">{title}</h3>
         <Arrow className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
@@ -158,8 +161,8 @@ export function PageHero({
 }
 
 export function CTASection({
-  title = "Start your recovery journey.",
-  description = "Book an assessment at any of our centres in Gurugram, Noida or Bharatpur, or talk to us first.",
+  title = "Start your recovery today.",
+  description = "Don't wait for pain to settle on its own. Book an assessment at Gurugram, Noida or Bharatpur, or talk to our team first.",
 }: {
   title?: string;
   description?: string;
@@ -179,7 +182,7 @@ export function CTASection({
         </div>
         <div className="flex flex-wrap gap-3">
           <Button href="/contact" variant="inverse">
-            Book an appointment
+            Book an assessment
           </Button>
           <Button
             href="https://wa.me/919211334887"
@@ -197,7 +200,7 @@ export function CTASection({
 
 export function BranchCard({ branch }: { branch: Branch }) {
   return (
-    <div className="flex flex-col rounded-xl border border-line bg-background p-6 transition-colors hover:border-ink/25">
+    <div className="flex flex-col rounded-xl border border-line bg-background p-6 transition-[border-color,box-shadow] hover:border-ink/25 hover:shadow-tint">
       <div className="flex items-baseline justify-between">
         <h3 className="text-lg font-semibold tracking-tight">{branch.city}</h3>
         <span className="font-mono text-xs uppercase tracking-widest text-muted">{branch.state}</span>

@@ -12,14 +12,14 @@ const gallery = [g1, g2, g3, g4, g5, g6, g7, g8];
 
 export function TextMarquee({ items }: { items: string[] }) {
   return (
-    <div className="overflow-hidden border-y border-line bg-soft py-3.5">
+    <div className="marquee-mask overflow-hidden border-b border-line bg-soft py-3.5">
       <div className="flex w-max animate-marquee">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
             {items.map((item) => (
               <span
                 key={item}
-                className="flex items-center gap-6 pr-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
+                className="flex items-center gap-6 pr-6 font-mono text-xs uppercase tracking-[0.2em] text-muted"
               >
                 {item}
                 <span className="dot" aria-hidden />
@@ -34,7 +34,7 @@ export function TextMarquee({ items }: { items: string[] }) {
 
 export function PhotoMarquee() {
   return (
-    <div className="overflow-hidden border-y border-line bg-background py-6">
+    <div className="marquee-mask overflow-hidden border-b border-line bg-background py-6">
       <div className="flex w-max animate-marquee-slow">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 gap-4 pr-4" aria-hidden={copy === 1}>

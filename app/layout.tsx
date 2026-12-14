@@ -31,6 +31,20 @@ export const metadata: Metadata = {
     title: "WalkNRun – Advance Neuro Rehabilitation & Physiotherapy",
     description: site.description,
     locale: "en_IN",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "WalkNRun – advance neuro rehabilitation and physiotherapy, Gurugram, Noida and Bharatpur",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WalkNRun – Advance Neuro Rehabilitation & Physiotherapy",
+    description: site.description,
+    images: ["/og.png"],
   },
   other: {
     "format-detection": "telephone=yes",
