@@ -5,7 +5,7 @@ import teamWide from "@/assets/photos/team-wide.jpg";
 import { PhotoMarquee, TextMarquee } from "@/components/marquee";
 import { Arrow, ArrowLink, BranchGrid, Button, CardGrid, CardLink, CTASection, FeatureCard, SectionHeader, SectionLabel } from "@/components/ui";
 import { treatmentGroups, services } from "@/data/treatments";
-import { journey, process, stats, whyUs } from "@/data/site";
+import { branches, journey, process, stats, whyUs } from "@/data/site";
 
 export default function Home() {
   return (
@@ -72,31 +72,49 @@ export default function Home() {
 
       {/* Conditions */}
       <section className="">
-        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
-          <SectionHeader
-            label="Conditions we treat"
-            title="Care for what limits your movement."
-            action={{ href: "/treatments", label: "All treatments" }}
-          />
-          <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
-            {treatmentGroups.map((group) => (
-              <div key={group.label}>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{group.label}</p>
-                <ul className="mt-4 divide-y divide-line border-y border-line">
-                  {group.items.map((t) => (
-                    <li key={t.slug}>
-                      <Link
-                        href={`/treatments/${t.slug}`}
-                        className="group flex items-center justify-between py-3.5 text-sm transition-colors hover:text-accent"
-                      >
-                        {t.title}
-                        <Arrow className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+        <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start lg:gap-16">
+            <div className="max-w-lg">
+              <SectionLabel>Do you need attention?</SectionLabel>
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-navy sm:text-4xl md:text-5xl">
+                What condition are you dealing with?
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted">
+                Use the latest research in physical therapy to work better, play better - and
+                spend more time on what really matters.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/contact">Talk to a specialist</Button>
+                <Button href={branches[0].phoneHref} external variant="secondary">
+                  Call {branches[0].phone}
+                </Button>
               </div>
-            ))}
+            </div>
+            <div className="rounded-2xl border border-line bg-background p-2 shadow-soft sm:p-4">
+              <div className="grid sm:grid-cols-2">
+                {treatmentGroups.map((group) => (
+                  <div key={group.label} className="p-2">
+                    <p className="flex items-center justify-between px-3 pb-2 pt-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted">
+                      {group.label}
+                      <span className="text-muted/60">{group.items.length}</span>
+                    </p>
+                    <ul>
+                      {group.items.map((t) => (
+                        <li key={t.slug}>
+                          <Link
+                            href={`/treatments/${t.slug}`}
+                            className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-soft hover:text-accent"
+                          >
+                            <span>{t.title}</span>
+                            <Arrow className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
