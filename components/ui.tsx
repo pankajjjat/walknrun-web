@@ -73,7 +73,7 @@ export function SectionHeader({
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="max-w-xl">
         <SectionLabel>{label}</SectionLabel>
-        <h2 className="mt-4 text-balance text-4xl font-semibold tracking-tighter md:text-5xl">{title}</h2>
+        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tighter sm:text-4xl md:text-5xl">{title}</h2>
       </div>
       {action ? <ArrowLink href={action.href}>{action.label}</ArrowLink> : null}
     </div>
@@ -144,9 +144,9 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div className="hero-grid absolute inset-0" aria-hidden />
-      <div className="relative mx-auto w-full max-w-6xl px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+      <div className="relative mx-auto w-full max-w-6xl px-6 pt-16 pb-12 md:pt-28 md:pb-20">
         <SectionLabel>{eyebrow}</SectionLabel>
-        <h1 className="mt-5 max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-tighter md:text-6xl">
+        <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl md:text-6xl">
           {title}
         </h1>
         {description ? (

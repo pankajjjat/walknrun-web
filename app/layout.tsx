@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { MobileActions } from "@/components/mobile-actions";
 import { branches, site } from "@/data/site";
 
 const geistSans = Geist({
@@ -34,6 +35,12 @@ export const metadata: Metadata = {
   other: {
     "format-detection": "telephone=yes",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
 };
 
 const clinicSchema = {
@@ -78,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main" className="flex-1">{children}</main>
         <SiteFooter />
+        <MobileActions />
         <Analytics />
         <SpeedInsights />
       </body>

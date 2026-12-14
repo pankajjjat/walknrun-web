@@ -26,7 +26,7 @@ export function CareDetail({
     <>
       <section className="relative overflow-hidden border-b border-line">
         <div className="hero-grid absolute inset-0" aria-hidden />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pt-14 pb-14 md:pt-20">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pt-12 pb-12 md:pt-20">
           <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-widest text-muted">
             <Link href="/" className="transition-colors hover:text-ink">
               Home
@@ -40,7 +40,7 @@ export function CareDetail({
           <div className="mt-10">
             <SectionLabel>{label}</SectionLabel>
           </div>
-          <h1 className="mt-4 max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-tighter md:text-6xl">
+          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl md:text-6xl">
             {title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>

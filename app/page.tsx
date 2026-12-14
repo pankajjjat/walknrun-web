@@ -14,9 +14,9 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-line">
         <div className="hero-grid absolute inset-0" aria-hidden />
         <div className="hero-glow absolute inset-0" aria-hidden />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 pb-14 md:pt-32">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pt-16 pb-12 md:pt-32">
           <SectionLabel>Advance neuro rehabilitation · Gurugram · Noida · Bharatpur</SectionLabel>
-          <h1 className="mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[0.98] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
+          <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[0.98] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
             Where recovery meets innovation.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
@@ -175,7 +175,7 @@ export default function Home() {
                     alt=""
                     sizes="(max-width: 768px) 100vw, 25vw"
                     placeholder="blur"
-                    className="aspect-[4/5] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover md:aspect-[4/5]"
                   />
                 </div>
                 <span className="font-mono text-xs text-muted">0{i + 1}</span>
